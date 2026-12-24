@@ -73,5 +73,25 @@ Limit: core pages under ~30% overlap. All pages compared on `<main>` extracted t
 - [x] Citations open and support claims (6C) — official `tivimate.com`, `github.com/iptv-org/iptv`, `datatracker.ietf.org/doc/html/rfc8216`, `fcc.gov`, `videolan.org`, `kodi.tv`, `play.google.com`, `en.wikipedia.org`, `consumerreports.org`
 - [x] Every post passes 6G and 7D (0 stock AI words, distinct intent per post, real sources)
 - [x] Standard/Premium switcher, 5-device limit, exact Section 7C WhatsApp number (`12097559199`) and URL-encoded messages
-- [ ] Accessibility, speed, mobile at 375/768/1440px visual & Lighthouse check — **run after go-live / in Chrome** (CLI not installed in environment; CSS responsive breakpoints, `focus-visible` outlines, `alt` text, contrast-checked obsidian/cobalt palette are all implemented)
+- [ ] Accessibility, speed, mobile at 375/768/1440px visual & Lighthouse check — **run locally/in Chrome** (`lighthouse` CLI not installed in environment; CSS responsive breakpoints, `focus-visible` outlines, `alt` text, contrast-checked obsidian/cobalt palette are all implemented)
 - [x] Launch is core pages plus exactly 20 new posts
+
+---
+
+## 5. Live Deployment Status
+
+- **GitHub Repository:** `https://github.com/Citizen4004/usaiptvhub-us` (`main`)
+- **GitHub Pages Default URL:** `https://citizen4004.github.io/usaiptvhub-us/` (`HTTP/2 200`, workflow run `51546131663`)
+- **Live Custom Domain:** `https://usaiptvhub.us/` (`HTTP/2 200`, HTTPS enforced, TLS certificate approved through `2027-03-24`)
+- **Redirects verified:**
+  - `http://usaiptvhub.us/` → `301` → `https://usaiptvhub.us/`
+  - `https://www.usaiptvhub.us/` → `301` → `https://usaiptvhub.us/`
+- **Live DNS verified:**
+  - `usaiptvhub.us` `A` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - `www.usaiptvhub.us` `CNAME` → `citizen4004.github.io.`
+- **Live crawl check (`sitemap-0.xml`):** **37/37 URLs returned `HTTP 200`**
+- **Live root files:** `/robots.txt` (`200`), `/llms.txt` (`200`), `/sitemap-index.xml` (`200`), `/sitemap-0.xml` (`200`)
+- **Internal docs confirmed unpublished:** `/BUILD-REPORT.md` (`404`), `/BLOG-QUEUE.md` (`404`), `/BUILD-PROMPT.md` (`404`)
+- **Google Search Console (Step 5):** Pending — no Google Search Console API/plugin connected; requires manual domain verification in GSC, submitting `https://usaiptvhub.us/sitemap-index.xml`, and requesting indexing for core pages then launch posts.
+- **Google Analytics (Step 6):** Pending — waiting for the GA4 Measurement ID (`G-XXXXXXXXXX`).
+- **Lighthouse Audit (Step 7):** Pending — `lighthouse` CLI is not installed in this environment. Run `npx lighthouse https://usaiptvhub.us --view` or Chrome DevTools Lighthouse on the live URL.
