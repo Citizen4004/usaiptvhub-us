@@ -127,7 +127,17 @@ const navLinks = [
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#050608" />
+    <meta name="google-site-verification" content="OJLDg5n0CeKadOMm9RPfJomCsnG2ZWHqKvdhlKP3CTI" />
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+
+    <!-- Google tag (gtag.js) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-TEX4HKTQ29"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TEX4HKTQ29');
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
