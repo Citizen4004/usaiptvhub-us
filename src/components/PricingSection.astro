@@ -126,47 +126,6 @@ const offersSchema = includeSchema
             </article>
           ))}
         </div>
-
-        <div class="table-wrap">
-          <table class="price-table">
-            <caption>{tier.name} Multi-Device Pricing (1 to 5 Simultaneous Devices)</caption>
-            <thead>
-              <tr>
-                <th scope="col">Duration</th>
-                <th scope="col">1 Device</th>
-                <th scope="col">2 Devices</th>
-                <th scope="col">3 Devices</th>
-                <th scope="col">4 Devices</th>
-                <th scope="col">5 Devices</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tier.table.map((row) => (
-                <tr>
-                  <th scope="row">{row.duration}</th>
-                  {row.prices.map((price, idx) => {
-                    const count = idx + 1;
-                    return (
-                      <td>
-                        <a
-                          href={getPlanWhatsAppUrl(row.duration, tier.name, count)}
-                          rel="noopener noreferrer"
-                          target="_blank"
-                          aria-label={`Order ${tier.name} ${row.duration} for ${count} ${count === 1 ? 'device' : 'devices'} at ${price}`}
-                        >
-                          {price}
-                        </a>
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p class="note">
-          Click any price in the table to open WhatsApp with your selected duration, tier, and device count pre-filled. Plans cap at 5 simultaneous devices.
-        </p>
       </div>
     ))}
   </div>
