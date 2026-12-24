@@ -92,6 +92,9 @@ Limit: core pages under ~30% overlap. All pages compared on `<main>` extracted t
 - **Live crawl check (`sitemap-0.xml`):** **37/37 URLs returned `HTTP 200`**
 - **Live root files:** `/robots.txt` (`200`), `/llms.txt` (`200`), `/sitemap-index.xml` (`200`), `/sitemap-0.xml` (`200`)
 - **Internal docs confirmed unpublished:** `/BUILD-REPORT.md` (`404`), `/BLOG-QUEUE.md` (`404`), `/BUILD-PROMPT.md` (`404`)
-- **Google Search Console (Step 5):** Pending — no Google Search Console API/plugin connected; requires manual domain verification in GSC, submitting `https://usaiptvhub.us/sitemap-index.xml`, and requesting indexing for core pages then launch posts.
-- **Google Analytics (Step 6):** Pending — waiting for the GA4 Measurement ID (`G-XXXXXXXXXX`).
-- **Lighthouse Audit (Step 7):** Pending — `lighthouse` CLI is not installed in this environment. Run `npx lighthouse https://usaiptvhub.us --view` or Chrome DevTools Lighthouse on the live URL.
+- **Google Search Console (Step 5):** **Verified** (`https://usaiptvhub.us/`, methods: HTML meta tag + Google Analytics).
+  - **Sitemap:** `https://usaiptvhub.us/sitemap-index.xml` submitted — status: **Success** (Submitted & Last read: `Dec 24, 2026`).
+  - **Indexing requested (5/10 core pages before daily quota limit):** `/`, `/pricing/`, `/iptv-subscription/`, `/iptv-usa/`, `/channels/`.
+  - **Remaining for tomorrow (daily quota reached on `/devices/`):** `/devices/`, `/tutorial/`, `/faq/`, `/about/`, `/contact-us/`, `/guides/`, and the 20 launch posts in `/guides/`.
+- **Google Analytics (Step 6):** **Active & firing** — Property `USA IPTV Hub` (ID `571525584`, Stream ID `16618352023`, Measurement ID `G-TEX4HKTQ29`). Live visit confirmed `gtag.js` (`200`), `g/collect` (`204`), and **GA4 Realtime** (`1` active user, `page_view`, `first_visit`, `session_start`).
+- **Lighthouse Audit (Step 7):** Outstanding — `lighthouse` CLI is not installed in this environment. Run `npx lighthouse https://usaiptvhub.us --view` or Chrome DevTools Lighthouse on the live URL.
