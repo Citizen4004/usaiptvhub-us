@@ -1,0 +1,28 @@
+---
+import { getGeneralWhatsAppUrl, getTrialWhatsAppUrl } from '../data/site';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const {
+  heading = 'Ready to test a connection on your screen?',
+  text = 'Message our support team on WhatsApp to ask a question, check device compatibility, or start a trial before choosing a plan.',
+} = Astro.props;
+---
+
+<section class="support-band">
+  <div class="wrap">
+    <h2>{heading}</h2>
+    <p>{text}</p>
+    <div class="actions">
+      <a class="button whatsapp" href={getTrialWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+        Get a Free Trial
+      </a>
+      <a class="button secondary" href={getGeneralWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+        Chat on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>

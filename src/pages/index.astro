@@ -1,0 +1,297 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import SupportBand from '../components/SupportBand.astro';
+import {
+  BLOG_CATEGORIES,
+  SITE,
+  getGeneralWhatsAppUrl,
+  getTrialWhatsAppUrl,
+} from '../data/site';
+
+const latestGuides = (await getCollection('guides'))
+  .sort((a, b) => b.data.publishDate.localeCompare(a.data.publishDate))
+  .slice(0, 6);
+
+const homeFaqs = [
+  {
+    q: 'How many devices can stream at the same time on one plan?',
+    a: 'Every plan duration supports between 1 and 5 simultaneous connections. Pick your exact device count in the pricing table before messaging us on WhatsApp, and each connected screen can watch a different channel independently.',
+  },
+  {
+    q: 'What is the difference between Standard and Premium plans?',
+    a: 'Standard delivers more than 17,000 worldwide channels and 100,000 movies and series in FHD and HD. Premium expands the catalog to more than 33,000 channels and 120,000 on-demand titles with 4K UHD streams available alongside FHD and HD.',
+  },
+  {
+    q: 'Can I test the service before paying for a full term?',
+    a: 'Yes. Tap any free trial button on the site to request a test connection over WhatsApp. You can check US local networks, live sports, and picture quality on your own television before choosing a duration.',
+  },
+  {
+    q: 'Which apps and players work with USA IPTV Hub?',
+    a: 'Connections use standard M3U playlists, Xtream Codes credentials, or MAG portal addresses. Popular compatible players include TiviMate, IPTV Smarters Pro, Perfect Player, VLC, and native Smart TV IPTV apps.',
+  },
+  {
+    q: 'Do you charge extra for channel list updates or TV guide data?',
+    a: 'No. Channel updates, VOD additions, and Electronic Program Guide (EPG) synchronization are included in both Standard and Premium subscriptions at no extra fee.',
+  },
+];
+---
+
+<BaseLayout
+  title="USA IPTV Hub: 4K & HD IPTV Plans for US Viewers"
+  description="Compare Standard and Premium IPTV plans in the United States. Stream live channels, sports, and on-demand titles across 1 to 5 devices with WhatsApp setup help."
+  canonicalPath="/"
+  isHome={true}
+>
+  <section class="hero">
+    <img
+      class="hero-bg"
+      src="/assets/img/hero-cinema.png"
+      alt="Dark living room television displaying live streaming content"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="wrap hero-inner">
+      <span class="eyebrow">United States &middot; Live TV, Sports &amp; On-Demand</span>
+      <h1>IPTV Plans Built for US Homes and Every Screen</h1>
+      <p class="takeaway">
+        USA IPTV Hub gives US households straightforward access to live channels, sports, movies, and series across 1 to 5 devices with direct WhatsApp activation and setup guidance.
+      </p>
+      <ul class="format-badges" aria-label="Supported video formats">
+        <li class="format-badge gold">4K UHD (Premium)</li>
+        <li class="format-badge">FHD 1080p</li>
+        <li class="format-badge">HD 720p</li>
+        <li class="format-badge">M3U &amp; MAG</li>
+      </ul>
+      <div class="actions">
+        <a class="button" href="#pricing">Compare Plans</a>
+        <a class="button whatsapp" href={getTrialWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Request Free Trial
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers" aria-label="Key catalog figures">
+    <div>
+      <strong>33,000+ Channels</strong>
+      US locals, sports, news, and global networks on Premium
+    </div>
+    <div>
+      <strong>120,000+ VOD Titles</strong>
+      Movies and TV series updated on a rolling schedule
+    </div>
+    <div>
+      <strong>1 to 5 Devices</strong>
+      Flexible multi-screen terms from 1 month to 12 months
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="what-you-can-watch">Live Networks, Game Nights, and On-Demand Libraries</h2>
+          <p>
+            One subscription replaces scattered channel apps with a single organized playlist across every room in your home.
+          </p>
+        </div>
+        <a class="button secondary" href="/channels/">Browse Channels List</a>
+      </div>
+
+      <div class="device-showcase">
+        <a class="showcase-card" href="/channels/">
+          <img
+            src="/assets/img/cat-sports.png"
+            alt="Stadium floodlights representing live US sports coverage"
+            width="800"
+            height="500"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="showcase-card-body">
+            <h3>Live Sports &amp; Pay-Per-View</h3>
+            <p>Catch football, basketball, baseball, hockey, combat sports, and international soccer feeds with Electronic Program Guide listings.</p>
+            <span class="link-more">Explore sports channels →</span>
+          </div>
+        </a>
+
+        <a class="showcase-card" href="/devices/">
+          <img
+            src="/assets/img/cat-devices.png"
+            alt="Streaming stick, remote control, phone, and tablet on dark surface"
+            width="800"
+            height="500"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="showcase-card-body">
+            <h3>Compatible With Your Screens</h3>
+            <p>Connect Fire TV devices, Android TV boxes, Google TV, Apple TV, Samsung and LG Smart TVs, Formuler, and MAG receivers.</p>
+            <span class="link-more">Check device compatibility →</span>
+          </div>
+        </a>
+
+        <a class="showcase-card" href="/tutorial/">
+          <img
+            src="/assets/img/cat-guides.png"
+            alt="Dark streaming setup desk with TV box and glowing network cable"
+            width="800"
+            height="500"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="showcase-card-body">
+            <h3>Guided Player Configuration</h3>
+            <p>Follow clear walkthroughs for TiviMate, IPTV Smarters Pro, Perfect Player, and M3U URLs so your guide loads cleanly.</p>
+            <span class="link-more">Read setup tutorials →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection
+    id="pricing"
+    heading="Simple IPTV Pricing for 1 to 5 Devices"
+    intro="Choose Standard for FHD and HD coverage or Premium for 4K UHD streams and our largest international catalog. No hidden add-on fees."
+    includeSchema={true}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="how-activation-works">How Getting Started Works in Three Steps</h2>
+          <p>Ordering runs directly through WhatsApp so there are no checkout forms, account passwords to lose, or delayed ticket queues.</p>
+        </div>
+        <a class="button secondary" href="/iptv-subscription/">Full Subscription Guide</a>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">Step 1</span>
+          <h3>Pick Your Tier &amp; Device Count</h3>
+          <p>Select Standard or Premium, decide on 1, 3, 6, or 12 months, and choose how many devices will watch simultaneously (up to 5).</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 2</span>
+          <h3>Confirm Details on WhatsApp</h3>
+          <p>Each pricing button opens WhatsApp with your chosen plan pre-filled. You can also ask for a trial first to verify channel quality.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 3</span>
+          <h3>Load Your Playlist &amp; Watch</h3>
+          <p>Receive your M3U, Xtream Codes, or MAG credentials and add them to your preferred IPTV player using our step-by-step instructions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="service-overview-heading">
+    <div class="wrap">
+      <div class="citation-section">
+        <h2 id="service-overview-heading">About {SITE.brandName} Service Specifications</h2>
+        <p>
+          {SITE.brandName} is a subscription IPTV provider serving households in the {SITE.market} with live television channels, sports networks, movies, and series delivered over standard internet connections in 4K, FHD, and HD formats.
+        </p>
+        <ul>
+          <li><strong>Two clear plan tiers:</strong> Standard offers 17,000+ channels and 100,000+ VOD titles in FHD and HD; Premium offers 33,000+ channels and 120,000+ VOD titles with 4K UHD streams.</li>
+          <li><strong>Flexible screen capacity:</strong> Every billing cycle supports 1 to 5 simultaneous devices so families can watch separate channels at the same time.</li>
+          <li><strong>Standard playlist formats:</strong> Accounts support M3U links, Xtream Codes API logins, and MAG portal setups across Fire TV, Android TV, Smart TVs, Apple TV, and desktop players.</li>
+          <li><strong>Included maintenance:</strong> AntiFreeze buffering protection, EPG TV guide data, and rolling channel and VOD updates ship with every active subscription.</li>
+          <li><strong>Direct human support:</strong> Trials, orders, and troubleshooting happen over WhatsApp without contact forms or automated ticket loops.</li>
+        </ul>
+
+        <dl class="fact-grid">
+          <div>
+            <dt>Brand Name</dt>
+            <dd>{SITE.brandName}</dd>
+          </div>
+          <div>
+            <dt>Primary Market</dt>
+            <dd>{SITE.market}</dd>
+          </div>
+          <div>
+            <dt>Plan Starting Price</dt>
+            <dd>$13.99 / 1 Month (Standard)</dd>
+          </div>
+          <div>
+            <dt>Best Value Rate</dt>
+            <dd>$5.42/mo (12M Standard)</dd>
+          </div>
+          <div>
+            <dt>Max Simultaneous Devices</dt>
+            <dd>5 Devices per plan</dd>
+          </div>
+          <div>
+            <dt>Server Uptime Target</dt>
+            <dd>99% Uptime Servers</dd>
+          </div>
+          <div>
+            <dt>Streaming Formats</dt>
+            <dd>M3U, Xtream Codes, MAG</dd>
+          </div>
+          <div>
+            <dt>Support Channel</dt>
+            <dd>WhatsApp {SITE.phoneDisplay}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Common Questions Before You Subscribe</h2>
+          <p>Straight answers on device limits, trials, formats, and included updates. Browse the <a href="/faq/">full FAQ page</a> for technical topics.</p>
+        </div>
+      </div>
+      <FaqAccordion items={homeFaqs} includeSchema={true} />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Latest Streaming &amp; Player Guides</h2>
+          <p>Independent walkthroughs on M3U playlists, TiviMate settings, IPTV Smarters Pro, and evaluating providers for US internet connections.</p>
+        </div>
+        <a class="button secondary" href="/guides/">View All Guides</a>
+      </div>
+
+      <div class="articles">
+        {latestGuides.map((post) => (
+          <a class="article-card" href={`/guides/${post.id}/`}>
+            <img
+              src={post.data.image}
+              alt={post.data.imageAlt}
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="article-card-body">
+              <span class="article-meta">{BLOG_CATEGORIES[post.data.category].name}</span>
+              <h3>{post.data.h1}</h3>
+              <p>{post.data.description}</p>
+              <span class="read-more">Read guide →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SupportBand
+    heading="Need help picking the right plan for your household?"
+    text="Message USA IPTV Hub on WhatsApp to ask about specific US channels, player setup, or starting a free trial."
+  />
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SupportBand from '../../../components/SupportBand.astro';
+import { BLOG_CATEGORIES } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('guides');
+  return Object.values(BLOG_CATEGORIES).map((cat) => ({
+    params: { category: cat.slug },
+    props: {
+      cat,
+      posts: allPosts
+        .filter((p) => p.data.category === cat.slug)
+        .sort((a, b) => b.data.publishDate.localeCompare(a.data.publishDate)),
+      allCategories: Object.values(BLOG_CATEGORIES),
+    },
+  }));
+}
+
+const { cat, posts, allCategories } = Astro.props;
+---
+
+<BaseLayout
+  title={`${cat.name} Guides | USA IPTV Hub Blog`}
+  description={cat.description}
+  canonicalPath={`/guides/category/${cat.slug}/`}
+  breadcrumbs={[
+    { name: 'Blog & Guides', href: '/guides/' },
+    { name: cat.name, href: `/guides/category/${cat.slug}/` },
+  ]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/guides/">Blog &amp; Guides</a><span aria-hidden="true">/</span>
+        <span>{cat.name}</span>
+      </nav>
+      <h1>{cat.name}</h1>
+      <p class="takeaway">{cat.description}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <nav class="cat-pills" aria-label="Blog categories">
+        <a class="cat-pill" href="/guides/">All Guides</a>
+        {allCategories.map((c) => (
+          <a
+            class={`cat-pill${c.slug === cat.slug ? ' active' : ''}`}
+            href={`/guides/category/${c.slug}/`}
+          >
+            {c.name}
+          </a>
+        ))}
+      </nav>
+
+      <div class="articles">
+        {posts.map((post) => (
+          <a class="article-card" href={`/guides/${post.id}/`}>
+            <img
+              src={post.data.image}
+              alt={post.data.imageAlt}
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="article-card-body">
+              <span class="article-meta">{post.data.readingTime}</span>
+              <h3>{post.data.h1}</h3>
+              <p>{post.data.description}</p>
+              <span class="read-more">Read guide →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SupportBand />
+</BaseLayout>

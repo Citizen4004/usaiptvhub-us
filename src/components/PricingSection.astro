@@ -1,0 +1,195 @@
+---
+import {
+  PLAN_TIERS,
+  SITE,
+  getPlanWhatsAppUrl,
+  getTrialWhatsAppUrl,
+} from '../data/site';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  id?: string;
+  includeSchema?: boolean;
+}
+
+const {
+  heading = 'Standard and Premium IPTV Plans',
+  intro = 'Switch between Standard and Premium to compare 1-device monthly equivalents and total pricing for 1 to 5 simultaneous devices.',
+  id = 'pricing',
+  includeSchema = false,
+} = Astro.props;
+
+const tiers = [PLAN_TIERS.standard, PLAN_TIERS.premium];
+
+const offersSchema = includeSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `${SITE.brandName} IPTV Subscription`,
+      provider: {
+        '@type': 'Organization',
+        name: SITE.brandName,
+        url: `${SITE.url}/`,
+      },
+      areaServed: SITE.market,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'IPTV Subscription Plans',
+        itemListElement: tiers.flatMap((tier) =>
+          tier.table.flatMap((row) =>
+            row.prices.map((price, idx) => ({
+              '@type': 'Offer',
+              name: `${tier.name} Plan - ${row.duration} (${idx + 1} ${idx === 0 ? 'Device' : 'Devices'})`,
+              price: price.replace('$', ''),
+              priceCurrency: 'USD',
+              availability: 'https://schema.org/InStock',
+              url: `${SITE.url}/pricing/`,
+            }))
+          )
+        ),
+      },
+    }
+  : null;
+---
+
+<section class="section alt" id={id} data-pricing-section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>{heading}</h2>
+        <p>{intro}</p>
+      </div>
+      <a class="button whatsapp" href={getTrialWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+        Request a Free Trial
+      </a>
+    </div>
+
+    <div class="plan-switcher" role="tablist" aria-label="Choose subscription tier">
+      <button
+        type="button"
+        role="tab"
+        id="tab-standard"
+        aria-selected="true"
+        aria-controls="panel-standard"
+        data-tier-tab="standard"
+      >
+        Standard Plan
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-premium"
+        aria-selected="false"
+        aria-controls="panel-premium"
+        data-tier-tab="premium"
+      >
+        Premium Plan
+      </button>
+    </div>
+
+    {tiers.map((tier) => (
+      <div
+        id={`panel-${tier.key}`}
+        role="tabpanel"
+        aria-labelledby={`tab-${tier.key}`}
+        data-tier-panel={tier.key}
+        hidden={tier.key !== 'standard'}
+      >
+        <p class="tier-summary">
+          <strong>{tier.name}:</strong> {tier.tagline}
+        </p>
+
+        <div class="prices">
+          {tier.cards.map((card) => (
+            <article class={`plan${card.featured ? ' featured' : ''}`}>
+              <div class="plan-badges">
+                <span class={`badge${card.featured ? ' highlight' : ''}`}>{card.badge}</span>
+                {card.secondaryBadge && <span class="badge highlight">{card.secondaryBadge}</span>}
+              </div>
+              <h3 class="term">{card.duration}</h3>
+              <p class="price">{card.price}</p>
+              <p class="unit">{card.perMonth ? `${card.perMonth} (1 Device)` : '1 Device total'}</p>
+              <ul>
+                {tier.features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+              <a
+                class="button"
+                href={getPlanWhatsAppUrl(card.duration, tier.name, 1)}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Order {card.duration}
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="table-wrap">
+          <table class="price-table">
+            <caption>{tier.name} Multi-Device Pricing (1 to 5 Simultaneous Devices)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Duration</th>
+                <th scope="col">1 Device</th>
+                <th scope="col">2 Devices</th>
+                <th scope="col">3 Devices</th>
+                <th scope="col">4 Devices</th>
+                <th scope="col">5 Devices</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tier.table.map((row) => (
+                <tr>
+                  <th scope="row">{row.duration}</th>
+                  {row.prices.map((price, idx) => {
+                    const count = idx + 1;
+                    return (
+                      <td>
+                        <a
+                          href={getPlanWhatsAppUrl(row.duration, tier.name, count)}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                          aria-label={`Order ${tier.name} ${row.duration} for ${count} ${count === 1 ? 'device' : 'devices'} at ${price}`}
+                        >
+                          {price}
+                        </a>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Click any price in the table to open WhatsApp with your selected duration, tier, and device count pre-filled. Plans cap at 5 simultaneous devices.
+        </p>
+      </div>
+    ))}
+  </div>
+
+  {offersSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(offersSchema)} />
+  )}
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('[data-pricing-section]').forEach((section) => {
+        const tabs = section.querySelectorAll('[data-tier-tab]');
+        const panels = section.querySelectorAll('[data-tier-panel]');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-tier-tab');
+            tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+            panels.forEach((p) => {
+              p.hidden = p.getAttribute('data-tier-panel') !== target;
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</section>

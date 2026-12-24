@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportBand from '../components/SupportBand.astro';
+import { CHANNEL_GROUPS } from '../data/channels';
+import { getTrialWhatsAppUrl } from '../data/site';
+
+const totalSampled = CHANNEL_GROUPS.reduce((sum, g) => sum + g.channels.length, 0);
+const regions = ['All', 'USA', 'Sports', 'Entertainment', 'Canada', 'UK', 'International'];
+---
+
+<BaseLayout
+  title="IPTV USA Channels List: Search Categories | USA IPTV Hub"
+  description="Search our sample IPTV USA channels list covering local networks, live sports, movies, news, Canada, UK, and international feeds included with our plans."
+  canonicalPath="/channels/"
+  breadcrumbs={[{ name: 'Channels List', href: '/channels/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>Channels List</span>
+      </nav>
+      <h1>IPTV USA Channels List &amp; Categories</h1>
+      <p class="takeaway">
+        Browse a representative snapshot of the US broadcast, sports, news, movie, and international channel groups available across Standard (17K+) and Premium (33K+) plans.
+      </p>
+      <div class="actions">
+        <a class="button" href="/pricing/">Compare Channel Tiers</a>
+        <a class="button whatsapp" href={getTrialWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Test Channels Free
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="channel-tools" role="search">
+        <div>
+          <label for="channel-search">Search channels or networks</label>
+          <input
+            type="search"
+            id="channel-search"
+            placeholder="Type e.g. ESPN, HBO, ABC, BBC, Sky..."
+            autocomplete="off"
+          />
+        </div>
+        <div>
+          <label for="region-filter">Filter by category</label>
+          <select id="region-filter">
+            {regions.map((r) => (
+              <option value={r}>{r === 'All' ? 'All Categories' : r}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <button type="button" class="button secondary" id="toggle-all-btn">Expand All</button>
+        </div>
+      </div>
+
+      <p class="note" id="channel-status">
+        Showing {totalSampled} highlighted networks across {CHANNEL_GROUPS.length} core groups. Full active playlists include 17,000+ channels on Standard and 33,000+ on Premium.
+      </p>
+
+      <div id="channel-list" style="margin-top:20px">
+        {CHANNEL_GROUPS.map((group, idx) => (
+          <details
+            class="channel-category"
+            data-region={group.region}
+            open={idx === 0 || idx === 2}
+          >
+            <summary>
+              <span>{group.name}</span>
+              <small>{group.channels.length} sample feeds &middot; {group.region}</small>
+            </summary>
+            <ul>
+              {group.channels.map((ch) => (
+                <li data-channel-name={ch.toLowerCase()}>{ch}</li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+
+      <div class="prose" style="margin-top:40px">
+        <h2 id="understanding-channel-counts">Understanding Full Lineups vs. Sample Listings</h2>
+        <p>
+          The directory above lists representative highlights rather than all 33,000+ international feeds, because publishing a raw 30,000-line table slows down mobile browsers. Your live playlist inside TiviMate, IPTV Smarters Pro, or a MAG box organizes channels into clean regional folders with built-in favorites and search.
+        </p>
+        <p>
+          Looking for a specific regional network, Spanish-language package, or sports feed? Message us on WhatsApp to confirm availability, or check our guide on <a href="/guides/iptv-playlist/">how M3U and Xtream Codes playlists organize channel groups</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <SupportBand
+    heading="Want to verify a specific channel before subscribing?"
+    text="Send the channel name on WhatsApp and request a free trial to check stream resolution and EPG listings directly on your TV."
+  />
+
+  <script is:inline>
+    (() => {
+      const search = document.getElementById('channel-search');
+      const region = document.getElementById('region-filter');
+      const toggleBtn = document.getElementById('toggle-all-btn');
+      const status = document.getElementById('channel-status');
+      const groups = Array.from(document.querySelectorAll('.channel-category'));
+
+      // Apply ?q= query param from WebSite SearchAction
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get('q');
+      if (qParam && search) search.value = qParam;
+
+      let expanded = false;
+      const applyFilter = () => {
+        const term = (search?.value || '').trim().toLowerCase();
+        const reg = region?.value || 'All';
+        let visibleChannels = 0;
+        let visibleGroups = 0;
+
+        groups.forEach((group) => {
+          const groupReg = group.getAttribute('data-region');
+          const regMatch = reg === 'All' || groupReg === reg;
+          const items = Array.from(group.querySelectorAll('li'));
+          let groupVisible = 0;
+
+          items.forEach((li) => {
+            const name = li.getAttribute('data-channel-name') || '';
+            const match = regMatch && (!term || name.includes(term));
+            li.hidden = !match;
+            if (match) groupVisible++;
+          });
+
+          group.hidden = groupVisible === 0;
+          if (groupVisible > 0) {
+            visibleGroups++;
+            visibleChannels += groupVisible;
+            if (term || reg !== 'All') group.open = true;
+          }
+        });
+
+        if (status) {
+          status.textContent = term || reg !== 'All'
+            ? `Showing ${visibleChannels} matching sample channels across ${visibleGroups} groups.`
+            : `Showing ${visibleChannels} highlighted networks across ${visibleGroups} core groups. Full active playlists include 17,000+ channels on Standard and 33,000+ on Premium.`;
+        }
+      };
+
+      search?.addEventListener('input', applyFilter);
+      region?.addEventListener('change', applyFilter);
+      toggleBtn?.addEventListener('click', () => {
+        expanded = !expanded;
+        groups.forEach((g) => { if (!g.hidden) g.open = expanded; });
+        toggleBtn.textContent = expanded ? 'Collapse All' : 'Expand All';
+      });
+
+      if (qParam) applyFilter();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,154 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import SupportBand from '../../components/SupportBand.astro';
+import { BLOG_CATEGORIES, SITE, getTrialWhatsAppUrl } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('guides');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const cat = BLOG_CATEGORIES[post.data.category];
+const allPosts = await getCollection('guides');
+const relatedPosts = allPosts
+  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 4);
+
+const postUrl = `${SITE.url}/guides/${post.id}/`;
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.h1,
+  description: post.data.description,
+  image: `${SITE.url}${post.data.image}`,
+  datePublished: post.data.publishDate,
+  dateModified: post.data.updatedDate,
+  mainEntityOfPage: postUrl,
+  author: {
+    '@type': 'Organization',
+    name: SITE.brandName,
+    url: `${SITE.url}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.brandName,
+    url: `${SITE.url}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE.url}${SITE.logoPath}`,
+    },
+  },
+};
+
+const h2Headings = headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={`/guides/${post.id}/`}
+  isPost={true}
+  ogImage={post.data.image}
+  dateModified={post.data.updatedDate}
+  extraSchema={[blogSchema]}
+  breadcrumbs={[
+    { name: 'Blog & Guides', href: '/guides/' },
+    { name: cat.name, href: `/guides/category/${cat.slug}/` },
+    { name: post.data.h1, href: `/guides/${post.id}/` },
+  ]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/guides/">Blog &amp; Guides</a><span aria-hidden="true">/</span>
+        <a href={`/guides/category/${cat.slug}/`}>{cat.name}</a><span aria-hidden="true">/</span>
+        <span>{post.data.h1}</span>
+      </nav>
+      <h1>{post.data.h1}</h1>
+      <p class="takeaway">{post.data.takeaway}</p>
+      <div class="post-meta-row" style="margin-top:16px; margin-bottom:0">
+        <span>By <strong>{SITE.brandName}</strong></span>
+        <span>Published {post.data.publishDate}</span>
+        <span>Updated {post.data.updatedDate}</span>
+        <span>{post.data.readingTime}</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap post-layout">
+      <article class="prose">
+        <img
+          class="post-hero-img"
+          src={post.data.image}
+          alt={post.data.imageAlt}
+          width="1200"
+          height="675"
+          decoding="async"
+        />
+
+        <Content />
+
+        {post.data.faqs && post.data.faqs.length > 0 && (
+          <div style="margin-top:42px; padding-top:26px; border-top:1px solid var(--line)">
+            <h2>Frequently Asked Questions</h2>
+            <FaqAccordion items={post.data.faqs} includeSchema={true} />
+          </div>
+        )}
+      </article>
+
+      <aside class="post-sidebar" aria-label="Article navigation and resources">
+        {h2Headings.length > 0 && (
+          <div class="sidebar-box">
+            <h3>On This Page</h3>
+            <ul>
+              {h2Headings.map((h) => (
+                <li><a href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="sidebar-box">
+          <h3>Recommended Next Step</h3>
+          <p style="font-size:13.5px; margin-bottom:14px">
+            Ready to test these settings on your own screen?
+          </p>
+          <a class="button" style="width:100%; margin-bottom:10px" href={post.data.relatedCore.href}>
+            {post.data.relatedCore.label}
+          </a>
+          <a
+            class="button whatsapp"
+            style="width:100%"
+            href={getTrialWhatsAppUrl()}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            Request Free Trial
+          </a>
+        </div>
+
+        {relatedPosts.length > 0 && (
+          <div class="sidebar-box">
+            <h3>More in {cat.name}</h3>
+            <ul>
+              {relatedPosts.map((rp) => (
+                <li><a href={`/guides/${rp.id}/`}>{rp.data.h1}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <SupportBand />
+</BaseLayout>

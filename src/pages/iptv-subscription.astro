@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportBand from '../components/SupportBand.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { getGeneralWhatsAppUrl, getTrialWhatsAppUrl } from '../data/site';
+
+const subFaqs = [
+  {
+    q: 'How fast is activation after confirming my order?',
+    a: 'Activation is instant once your plan details are confirmed on WhatsApp. You receive your playlist credentials (M3U URL, Xtream Codes login, or MAG portal) in the same chat thread.',
+  },
+  {
+    q: 'What information do I need to send when starting?',
+    a: 'Tell us whether you prefer Standard or Premium, the billing duration, your number of simultaneous devices (1 to 5), and the device or player app you plan to use so we send the matching credential format.',
+  },
+  {
+    q: 'Do I have to share personal card details on this website?',
+    a: 'No. This website has no checkout forms or stored user accounts. All plan inquiries, trial requests, and activation instructions happen directly through WhatsApp.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV Subscription Guide: How to Order | USA IPTV Hub"
+  description="Learn how to subscribe to USA IPTV Hub step by step. Request a free trial, choose your plan for 1 to 5 devices, and activate your IPTV player via WhatsApp."
+  canonicalPath="/iptv-subscription/"
+  breadcrumbs={[{ name: 'IPTV Subscription', href: '/iptv-subscription/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>IPTV Subscription</span>
+      </nav>
+      <h1>How to Start an IPTV Subscription With USA IPTV Hub</h1>
+      <p class="takeaway">
+        A straightforward guide for US viewers covering how plan selection, trial verification, payment confirmation, and instant playlist delivery work through WhatsApp.
+      </p>
+      <div class="actions">
+        <a class="button" href="/pricing/">View Subscription Plans</a>
+        <a class="button whatsapp" href={getTrialWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Request Free Trial
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2 id="subscription-steps">Four Steps From Plan Selection to Live TV</h2>
+      <ol>
+        <li>
+          <strong>Confirm device compatibility first:</strong> Check whether you will watch on a Firestick, Android TV box, Google TV, Apple TV, Samsung or LG Smart TV, Formuler, or MAG box. Our <a href="/devices/">supported devices overview</a> lists the most reliable player apps for each platform.
+        </li>
+        <li>
+          <strong>Test with a trial connection if you are new:</strong> If you have not used our service before, message us to test stream loading, US channel quality, and EPG accuracy on your own home network. Read our <a href="/guides/smart-iptv-trial/">10-point trial testing checklist</a> for what to inspect.
+        </li>
+        <li>
+          <strong>Choose your tier, duration, and screen count:</strong> Visit the <a href="/pricing/">pricing page</a> to toggle between Standard (17K+ channels, FHD/HD) and Premium (33K+ channels, 4K/FHD/HD). Pick 1, 3, 6, or 12 months and between 1 and 5 simultaneous devices.
+        </li>
+        <li>
+          <strong>Receive credentials and configure your player:</strong> Once confirmed on WhatsApp, we send your M3U URL, Xtream Codes credentials (server URL, username, password), or MAG portal link. Enter them into your app following our <a href="/tutorial/">setup tutorials</a>.
+        </li>
+      </ol>
+
+      <h2 id="which-format-should-i-request">M3U, Xtream Codes, or MAG: Which Format Fits Best?</h2>
+      <p>
+        Every subscription includes support for standard IPTV formats, so you are never locked into one proprietary box.
+      </p>
+      <ul>
+        <li><strong>Xtream Codes API:</strong> Best for TiviMate, IPTV Smarters Pro, and UHF. You type a server address, username, and password instead of a long URL, which cuts down on typos and separates Live TV, Movies, and Series automatically.</li>
+        <li><strong>M3U / M3U8 Playlist URL:</strong> Useful for VLC Media Player, Kodi, and lightweight Smart TV apps that accept a single playlist link plus an optional XMLTV guide link.</li>
+        <li><strong>MAG Portal (MAC Address):</strong> Built for dedicated Linux set-top boxes like MAG 254, 322, 424, and compatible Formuler MYTVOnline portals.</li>
+      </ul>
+
+      <h2 id="keeping-your-account-running">Renewals, Multi-Screen Rules, and Support</h2>
+      <p>
+        Keeping your subscription predictable means avoiding hidden auto-charges. When your term nears completion, you can decide whether to renew the same duration, switch between Standard and Premium, or adjust your device count. If a channel fails to load or your TV guide looks out of sync, send us a quick WhatsApp message with your app name and the channel category so we can troubleshoot immediately.
+      </p>
+
+      <div class="actions">
+        <a class="button" href="/channels/">Preview Available Channels</a>
+        <a class="button secondary" href={getGeneralWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Ask a Question on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Subscription FAQ</h2>
+      <FaqAccordion items={subFaqs} includeSchema={true} />
+    </div>
+  </section>
+
+  <SupportBand />
+</BaseLayout>

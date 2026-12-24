@@ -1,0 +1,40 @@
+# USA IPTV Hub
+
+> Subscription IPTV service tailored for households in the United States, offering Standard and Premium plans for 1 to 5 simultaneous devices with WhatsApp onboarding and setup support.
+
+## Core Pages
+- [Home](https://usaiptvhub.us/): Overview of USA IPTV Hub plans, key features, supported screens, and common questions.
+- [Pricing](https://usaiptvhub.us/pricing/): Full Standard and Premium plan comparison for 1 to 5 simultaneous devices.
+- [IPTV Subscription](https://usaiptvhub.us/iptv-subscription/): How ordering, activation, and renewal work step by step.
+- [IPTV in the USA](https://usaiptvhub.us/iptv-usa/): Coverage, device compatibility, and network recommendations for US viewers.
+- [Channels List](https://usaiptvhub.us/channels/): Searchable directory of US local, sports, news, entertainment, movie, and international channel groups.
+- [Devices](https://usaiptvhub.us/devices/): Compatibility overview for Fire TV, Android TV, Google TV, Smart TVs, Apple TV, Formuler, and MAG boxes.
+- [Tutorial](https://usaiptvhub.us/tutorial/): Practical setup instructions for common IPTV player apps.
+- [FAQ](https://usaiptvhub.us/faq/): Answers about activation, multi-device limits, trials, and troubleshooting.
+- [About](https://usaiptvhub.us/about/): Brand facts, service scope, and support policy.
+- [Contact Us](https://usaiptvhub.us/contact-us/): Direct WhatsApp support channel.
+
+## Plans & Pricing (USD)
+- Standard (+17K Worldwide Channels, +100K Movies & TV Shows, FHD & HD):
+  - 1 Device: 1 Month $13.99 | 3 Months $28.99 ($9.66/mo) | 6 Months $44.99 ($7.50/mo) | 12 Months $64.99 ($5.42/mo)
+  - Up to 5 Devices available.
+- Premium (+33K Worldwide Channels, +120K Movies & TV Shows, 4K, FHD & HD):
+  - 1 Device: 1 Month $16.99 | 3 Months $34.99 ($11.66/mo) | 6 Months $54.99 ($9.17/mo) | 12 Months $79.99 ($6.67/mo)
+  - Up to 5 Devices available.
+- Shared features: Instant activation, free TV & VOD updates, AntiFreeze technology, TV Guide (EPG), M3U & MAG format, 99% uptime servers, worldwide access.
+
+## Contact
+- WhatsApp: +1 (209) 755-9199 (https://wa.me/12097559199)
+- Market: United States
+- Contact Email (reference only, support is via WhatsApp): contact@usaiptvhub.us
+
+## Policies
+- [Terms of Service](https://usaiptvhub.us/terms/)
+- [Privacy Policy](https://usaiptvhub.us/privacy/)
+- [Refund Policy](https://usaiptvhub.us/refund/)
+
+## Guides & Blog
+- [Blog Hub](https://usaiptvhub.us/guides/): Articles covering IPTV basics, M3U playlists, and player configuration.
+- [IPTV Basics](https://usaiptvhub.us/guides/category/iptv-basics/)
+- [Playlists & M3U](https://usaiptvhub.us/guides/category/playlists-m3u/)
+- [TiviMate & Players](https://usaiptvhub.us/guides/category/tivimate-players/)

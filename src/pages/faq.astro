@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import SupportBand from '../components/SupportBand.astro';
+import { getGeneralWhatsAppUrl } from '../data/site';
+
+const faqItems = [
+  {
+    q: 'What is included with every USA IPTV Hub subscription?',
+    a: 'Both Standard and Premium plans include instant activation, free TV and VOD updates, AntiFreeze technology, TV Guide (EPG), M3U and MAG format support, 99% uptime servers, and worldwide access.',
+  },
+  {
+    q: 'How do Standard and Premium differ?',
+    a: 'Standard provides 17,000+ worldwide channels and 100,000+ movies and TV shows in FHD and HD starting at $13.99 for 1 month (1 device). Premium provides 33,000+ channels and 120,000+ VOD titles with 4K, FHD, and HD feeds starting at $16.99 for 1 month (1 device).',
+  },
+  {
+    q: 'What is the maximum number of simultaneous devices?',
+    a: 'Up to 5 simultaneous devices are supported on any Standard or Premium duration. You can view every price combination in the table on our pricing page.',
+  },
+  {
+    q: 'Can I request a free trial before paying?',
+    a: 'Yes. Tap any Free Trial button to message us on WhatsApp. Testing first lets you verify US local networks, live sports, and EPG loading on your own television and internet connection.',
+  },
+  {
+    q: 'Why is WhatsApp the only contact channel?',
+    a: 'Direct WhatsApp messaging removes ticket delays, avoids lost confirmation emails, and lets our team send setup steps or troubleshoot playback in one continuous chat.',
+  },
+  {
+    q: 'Which internet speed do I need for 4K or HD streams?',
+    a: 'Plan for at least 8–12 Mbps for HD (720p), 15–20 Mbps for Full HD (1080p), and 25–35 Mbps or faster for 4K UHD streams. Wired Ethernet or 5 GHz Wi-Fi improves stability during peak sports broadcasts.',
+  },
+  {
+    q: 'Does USA IPTV Hub sell streaming boxes or player apps?',
+    a: 'No. We provide the IPTV subscription credentials only. You install your preferred player app (such as TiviMate, IPTV Smarters Pro, Perfect Player, or VLC) on hardware you already own.',
+  },
+  {
+    q: 'Do subscriptions auto-renew?',
+    a: 'No. Plans do not automatically bill your card. You choose whether to renew when your selected term ends by sending us a message on WhatsApp.',
+  },
+  {
+    q: 'What should I try first if a live channel buffers or freezes?',
+    a: 'Switch your device from 2.4 GHz Wi-Fi to 5 GHz Wi-Fi or Ethernet, close background streaming apps, and try toggling between MPEG-TS and HLS output inside your IPTV player settings. If buffering only happens on one specific channel, message us on WhatsApp so we can check that feed.',
+  },
+  {
+    q: 'Can I install my subscription on more than one TV if I only have a 1-device plan?',
+    a: 'Yes, you can install the player app on multiple screens around the house. However, a 1-device plan allows only one active live stream at a time. To watch separate channels simultaneously on two or more TVs, pick a 2 to 5-device plan in the pricing table.',
+  },
+  {
+    q: 'Why is my TV Guide (EPG) showing incorrect show times?',
+    a: 'Verify that your TV or streaming box time zone matches your US location automatically. If a specific player still displays programs shifted by one hour, use its built-in EPG time shift setting (+1 or -1 hour) to align the schedule.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV FAQ: Plans, Trials & Setup | USA IPTV Hub"
+  description="Answers to common questions about USA IPTV Hub plans, 1 to 5 device pricing, free trials, M3U/Xtream Codes formats, EPG setup, and WhatsApp support."
+  canonicalPath="/faq/"
+  breadcrumbs={[{ name: 'FAQ', href: '/faq/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>FAQ</span>
+      </nav>
+      <h1>Frequently Asked Questions</h1>
+      <p class="takeaway">
+        Direct answers about Standard and Premium plans, simultaneous device limits, trial testing, supported player apps, and WhatsApp activation.
+      </p>
+      <div class="actions">
+        <a class="button" href="/pricing/">Compare Plans</a>
+        <a class="button secondary" href={getGeneralWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Ask on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <FaqAccordion items={faqItems} includeSchema={true} />
+
+      <div class="prose" style="margin-top:40px">
+        <h2 id="still-have-questions">Still Checking Something Specific?</h2>
+        <p>
+          If you want to confirm whether a specific regional channel is active, review our <a href="/channels/">channels directory</a> or send the channel name to us on WhatsApp. For app configuration help, open our <a href="/tutorial/">setup tutorial hub</a> or browse the <a href="/guides/">blog and technical guides</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <SupportBand />
+</BaseLayout>

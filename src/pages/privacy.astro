@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | USA IPTV Hub"
+  description="Learn how USA IPTV Hub handles website visits, lack of on-site checkout forms, and direct WhatsApp customer communication."
+  canonicalPath="/privacy/"
+  breadcrumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>Privacy Policy</span>
+      </nav>
+      <h1>Privacy Policy</h1>
+      <p class="takeaway">
+        How {SITE.brandName} minimizes personal data collection by avoiding on-site accounts, forms, and stored payment records.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2 id="data-we-do-not-collect">1. Minimal On-Site Data Collection</h2>
+      <p>
+        {SITE.domain} contains no registration accounts, checkout forms, or newsletter sign-ups. We do not collect payment card numbers, billing addresses, or passwords through this website.
+      </p>
+
+      <h2 id="whatsapp-communication">2. WhatsApp Inquiries &amp; Activation</h2>
+      <p>
+        When you choose to message {SITE.brandName} on WhatsApp ({SITE.phoneDisplay}), your phone number and message content are processed inside WhatsApp according to WhatsApp’s privacy policy so our team can deliver trial instructions, plan credentials, or setup help. We never sell or rent customer contact details to third parties.
+      </p>
+
+      <h2 id="standard-server-logs">3. Standard Technical Logs</h2>
+      <p>
+        Like most static websites, our hosting provider may temporarily log basic technical request data (such as IP address, browser type, and requested page path) solely to deliver pages reliably, prevent abuse, and maintain site performance.
+      </p>
+
+      <h2 id="policy-updates">4. Questions &amp; Updates</h2>
+      <p>
+        This policy may be updated periodically to reflect service changes. If you have questions about your privacy, reach us via WhatsApp through the <a href="/contact-us/">Contact Us page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

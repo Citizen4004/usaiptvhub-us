@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportBand from '../components/SupportBand.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="About USA IPTV Hub: Service Facts & Support"
+  description="Learn about USA IPTV Hub, our Standard and Premium IPTV plans for United States households, device capacity, and direct WhatsApp customer support."
+  canonicalPath="/about/"
+  breadcrumbs={[{ name: 'About', href: '/about/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>About</span>
+      </nav>
+      <h1>About {SITE.brandName}</h1>
+      <p class="takeaway">
+        Straightforward facts about who we serve, how our subscription plans are structured, and why all customer communication runs directly on WhatsApp.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2 id="what-we-provide">What {SITE.brandName} Provides</h2>
+      <p>
+        {SITE.brandName} ({SITE.domain}) supplies subscription-based IPTV access for households across the {SITE.market}. Rather than burying pricing behind registration walls or upselling mandatory boxes, we publish all Standard and Premium rates for 1 to 5 simultaneous devices openly on our <a href="/pricing/">pricing page</a>.
+      </p>
+      <p>
+        Both tiers deliver standard M3U, Xtream Codes, and MAG portal compatibility along with AntiFreeze stream handling, Electronic Program Guide (EPG) listings, rolling channel and VOD updates, and worldwide access when traveling.
+      </p>
+
+      <h2 id="why-we-publish-guides">Why We Maintain Practical Setup Guides</h2>
+      <p>
+        Most playback frustrations stem from player misconfiguration rather than account issues. Entering an extra space inside a server URL, leaving an outdated EPG source active, or running 4K video over a congested 2.4 GHz Wi-Fi band can make any service look broken. Our <a href="/guides/">guides library</a> explains how playlists, EPG feeds, and popular players like TiviMate and IPTV Smarters Pro actually behave so viewers can solve issues quickly.
+      </p>
+
+      <h2 id="brand-facts">Published Service Facts</h2>
+      <dl class="fact-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 20px;">
+        <div>
+          <dt>Business / Brand</dt>
+          <dd>{SITE.brandName} ({SITE.businessName})</dd>
+        </div>
+        <div>
+          <dt>Primary Market</dt>
+          <dd>{SITE.market}</dd>
+        </div>
+        <div>
+          <dt>Website Domain</dt>
+          <dd>{SITE.domain}</dd>
+        </div>
+        <div>
+          <dt>WhatsApp Support</dt>
+          <dd>{SITE.phoneDisplay}</dd>
+        </div>
+        <div>
+          <dt>Device Limit</dt>
+          <dd>1 to 5 simultaneous devices</dd>
+        </div>
+        <div>
+          <dt>Formats Supported</dt>
+          <dd>M3U, Xtream Codes, MAG</dd>
+        </div>
+      </dl>
+
+      <p style="margin-top:28px">
+        Review our <a href="/terms/">Terms of Service</a>, <a href="/privacy/">Privacy Policy</a>, and <a href="/refund/">Refund Policy</a> for full operational details, or visit <a href="/contact-us/">Contact Us</a> to open a WhatsApp conversation.
+      </p>
+    </div>
+  </section>
+
+  <SupportBand />
+</BaseLayout>

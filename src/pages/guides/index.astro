@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SupportBand from '../../components/SupportBand.astro';
+import { BLOG_CATEGORIES } from '../../data/site';
+
+const posts = (await getCollection('guides')).sort((a, b) =>
+  b.data.publishDate.localeCompare(a.data.publishDate)
+);
+
+const categories = Object.values(BLOG_CATEGORIES);
+---
+
+<BaseLayout
+  title="IPTV Guides & Tutorials Blog | USA IPTV Hub"
+  description="Practical guides on public IPTV playlists, M3U and M3U8 formats, TiviMate setup, IPTV Smarters Pro, and picking reliable providers for US households."
+  canonicalPath="/guides/"
+  breadcrumbs={[{ name: 'Blog & Guides', href: '/guides/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>Blog &amp; Guides</span>
+      </nav>
+      <h1>IPTV Guides, Playlist Explainers &amp; Player Tutorials</h1>
+      <p class="takeaway">
+        Original, cited articles covering M3U and Xtream Codes playlists, TiviMate configuration, player comparisons, and checklists for evaluating US IPTV providers.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <nav class="cat-pills" aria-label="Blog categories">
+        <a class="cat-pill active" href="/guides/">All Guides ({posts.length})</a>
+        {categories.map((cat) => {
+          const count = posts.filter((p) => p.data.category === cat.slug).length;
+          return (
+            <a class="cat-pill" href={`/guides/category/${cat.slug}/`}>
+              {cat.name} ({count})
+            </a>
+          );
+        })}
+      </nav>
+
+      <div class="articles">
+        {posts.map((post) => (
+          <a class="article-card" href={`/guides/${post.id}/`}>
+            <img
+              src={post.data.image}
+              alt={post.data.imageAlt}
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="article-card-body">
+              <span class="article-meta">
+                {BLOG_CATEGORIES[post.data.category].name} &middot; {post.data.readingTime}
+              </span>
+              <h3>{post.data.h1}</h3>
+              <p>{post.data.description}</p>
+              <span class="read-more">Read guide →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SupportBand />
+</BaseLayout>

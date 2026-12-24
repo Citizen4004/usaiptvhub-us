@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Refund Policy | USA IPTV Hub"
+  description="Review the USA IPTV Hub refund policy, including why we encourage starting with a free trial before ordering a multi-month IPTV subscription."
+  canonicalPath="/refund/"
+  breadcrumbs={[{ name: 'Refund Policy', href: '/refund/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>Refund Policy</span>
+      </nav>
+      <h1>Refund Policy</h1>
+      <p class="takeaway">
+        How {SITE.brandName} handles trial verification, technical troubleshooting, and refund requests for digital IPTV subscriptions.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2 id="test-first">1. Test With a Free Trial First</h2>
+      <p>
+        Because IPTV subscriptions deliver instant digital credentials, we strongly encourage every new viewer to request a free trial over WhatsApp before ordering a paid term. A short test confirms compatibility with your streaming device, internet speed, and preferred US channels.
+      </p>
+
+      <h2 id="when-refunds-apply">2. Technical Issue Resolution &amp; Eligibility</h2>
+      <p>
+        If a technical problem prevents your subscription from working as described, contact our team on WhatsApp ({SITE.phoneDisplay}) so we can diagnose credentials, player settings, or server routing. Refund requests are reviewed on a case-by-case basis when our service fails on supported hardware and our team cannot restore playback after troubleshooting.
+      </p>
+
+      <h2 id="non-refundable-cases">3. Situations Outside Refund Coverage</h2>
+      <ul>
+        <li>Device incompatibility or home internet speed issues that could have been spotted during a trial.</li>
+        <li>Misconfigured third-party player apps when the underlying credentials work on another supported player.</li>
+        <li>Account suspension caused by exceeding purchased simultaneous device limits or sharing logins publicly.</li>
+      </ul>
+
+      <p>
+        For assistance with an active plan, visit <a href="/contact-us/">Contact Us</a> or read the <a href="/terms/">Terms of Service</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

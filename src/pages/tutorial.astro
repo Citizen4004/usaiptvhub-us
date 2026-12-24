@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SupportBand from '../components/SupportBand.astro';
+import { getGeneralWhatsAppUrl } from '../data/site';
+
+const tabs = [
+  {
+    id: 'firestick',
+    label: 'Firestick / Android TV',
+    heading: 'Installing & Connecting on Firestick or Android TV',
+    steps: [
+      { title: 'Install an IPTV player', desc: 'On Google TV or Android TV, search Google Play for TiviMate or IPTV Smarters Pro. On Amazon Fire TV, install Downloader by AFTVnews and grab TiviMate directly using shortcode 272483 (tivimate.com/apk).' },
+      { title: 'Open the playlist login screen', desc: 'Launch the app, choose Add Playlist, and select Xtream Codes API whenever possible. It requires fewer characters than a full M3U URL and separates Live TV, Movies, and Series cleanly.' },
+      { title: 'Enter your USA IPTV Hub credentials', desc: 'Type the exact Server URL (including http:// or https:// and port), Username, and Password sent to you on WhatsApp. Watch for uppercase letters and trailing spaces.' },
+      { title: 'Refresh channels and EPG', desc: 'Allow one to two minutes for the playlist and TV guide to finish downloading. Pin your favorite US news, local, and sports channels so daily browsing stays fast.' },
+    ],
+  },
+  {
+    id: 'smart-tv',
+    label: 'Samsung / LG Smart TV',
+    heading: 'Connecting Samsung and LG Smart TVs',
+    steps: [
+      { title: 'Download a compatible Smart TV player', desc: 'Open the Samsung Smart Hub or LG Content Store and install a player such as IBO Player, Smart IPTV, or Flix IPTV.' },
+      { title: 'Locate your Device ID / MAC address', desc: 'When the app opens for the first time, it displays a MAC address and device key on screen. Keep that screen visible.' },
+      { title: 'Upload your M3U playlist URL', desc: 'Open the player app’s official web portal on your phone or laptop, enter your TV MAC address, and paste the M3U Plus URL from your USA IPTV Hub welcome message.' },
+      { title: 'Restart the TV app', desc: 'Close and reopen the player on your Smart TV. Your channel folders and program guide will load automatically.' },
+    ],
+  },
+  {
+    id: 'apple-tv',
+    label: 'Apple TV / iOS',
+    heading: 'Setup on Apple TV 4K, iPhone, and iPad',
+    steps: [
+      { title: 'Install a player from the App Store', desc: 'Search for UHF, Smarters Player Lite, or GSE Smart IPTV on your Apple TV, iPhone, or iPad.' },
+      { title: 'Select Xtream Codes login', desc: 'Choose Add Server or Login with Xtream Codes API inside the app settings.' },
+      { title: 'Enter server, username, and password', desc: 'Paste the exact credentials received on WhatsApp. Using the Apple TV Remote keyboard on your iPhone makes entering URLs faster.' },
+      { title: 'Sync EPG and enable hardware decoding', desc: 'Wait for the guide sync to complete, then test both an HD local channel and a sports feed to confirm smooth playback.' },
+    ],
+  },
+  {
+    id: 'mag-box',
+    label: 'MAG / Formuler',
+    heading: 'Setting Up MAG Boxes and Formuler Receivers',
+    steps: [
+      { title: 'Find your device MAC address', desc: 'Check the sticker on the bottom of your MAG or Formuler box (format: 00:1A:79:XX:XX:XX) or inside System Information.' },
+      { title: 'Share the MAC address on WhatsApp', desc: 'Send the MAC address when requesting activation so we can pair your device to the portal address.' },
+      { title: 'Enter the Portal URL in Settings', desc: 'On MAG boxes, open Settings > System Settings > Servers > Portals and enter Portal 1 URL. On Formuler, add it inside MYTVOnline Connections.' },
+      { title: 'Save and reboot the receiver', desc: 'Restart the box to load the channel list, VOD catalog, and Electronic Program Guide.' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV Setup Tutorial: Firestick, Smart TV & More | USA IPTV Hub"
+  description="Step-by-step IPTV setup tutorial for Firestick, Android TV, Samsung and LG Smart TVs, Apple TV, Formuler, and MAG boxes using Xtream Codes, M3U, or MAG."
+  canonicalPath="/tutorial/"
+  breadcrumbs={[{ name: 'Setup Tutorial', href: '/tutorial/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>Setup Tutorial</span>
+      </nav>
+      <h1>Step-by-Step IPTV Setup Tutorials</h1>
+      <p class="takeaway">
+        Pick your device tab below to configure your USA IPTV Hub playlist in minutes using Xtream Codes, an M3U link, or a MAG portal address.
+      </p>
+      <div class="actions">
+        <a class="button" href="/devices/">Check Supported Devices</a>
+        <a class="button secondary" href={getGeneralWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Need Live Setup Help?
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap" data-tutorial-tabs>
+      <div class="tutorial-tabs" role="tablist" aria-label="Select your device platform">
+        {tabs.map((t, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tut-tab-${t.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`tut-panel-${t.id}`}
+            data-tut-tab={t.id}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tabs.map((t, idx) => (
+        <div
+          id={`tut-panel-${t.id}`}
+          role="tabpanel"
+          aria-labelledby={`tut-tab-${t.id}`}
+          data-tut-panel={t.id}
+          hidden={idx !== 0}
+          class="prose"
+        >
+          <h2>{t.heading}</h2>
+          <ol>
+            {t.steps.map((s) => (
+              <li>
+                <strong>{s.title}:</strong> {s.desc}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+
+      <div class="prose" style="margin-top:44px; padding-top:28px; border-top:1px solid var(--line)">
+        <h2 id="quick-setup-troubleshooting">Common Setup Checks If Channels Do Not Load</h2>
+        <p>
+          Most first-time login errors come from small formatting mistakes. Verify that your server URL starts with <code>http://</code> or <code>https://</code> exactly as provided, remove any extra spaces after your username or password, and confirm your device date and time are set to automatic so EPG schedules line up with your US time zone.
+        </p>
+        <p>
+          For deeper player-specific walkthroughs, visit our <a href="/guides/tivimate-downloader-code/">TiviMate Downloader install guide</a>, our <a href="/guides/smarters/">IPTV Smarters Pro setup guide</a>, or our <a href="/guides/setup-perfect-player/">Perfect Player configuration guide</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <SupportBand />
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('[data-tutorial-tabs]').forEach((wrap) => {
+        const tabs = wrap.querySelectorAll('[data-tut-tab]');
+        const panels = wrap.querySelectorAll('[data-tut-panel]');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-tut-tab');
+            tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+            panels.forEach((p) => {
+              p.hidden = p.getAttribute('data-tut-panel') !== target;
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

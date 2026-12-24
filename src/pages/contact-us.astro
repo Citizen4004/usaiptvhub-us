@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, getGeneralWhatsAppUrl, getTrialWhatsAppUrl } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact USA IPTV Hub: Direct WhatsApp Support"
+  description="Contact USA IPTV Hub directly on WhatsApp at +1 (209) 755-9199 for free trials, subscription orders, renewals, and device setup troubleshooting."
+  canonicalPath="/contact-us/"
+  breadcrumbs={[{ name: 'Contact Us', href: '/contact-us/' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>Contact Us</span>
+      </nav>
+      <h1>Contact {SITE.brandName} on WhatsApp</h1>
+      <p class="takeaway">
+        WhatsApp is our sole support and order channel, giving you direct replies for free trials, plan setup, and playback questions without contact forms or ticket queues.
+      </p>
+      <div class="actions">
+        <a class="button whatsapp" href={getGeneralWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Chat on WhatsApp ({SITE.phoneDisplay})
+        </a>
+        <a class="button secondary" href={getTrialWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          Request Free Trial
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2 id="how-to-get-faster-help">How to Get the Fastest Answer</h2>
+      <p>
+        Include three quick details in your first WhatsApp message so our team can respond with the exact steps or credentials you need:
+      </p>
+      <ul>
+        <li><strong>Your goal:</strong> Free trial, new subscription (Standard or Premium + duration + device count), renewal, or troubleshooting.</li>
+        <li><strong>Your hardware:</strong> Firestick, Android TV box, Apple TV, Samsung/LG Smart TV, Formuler, MAG box, or PC/Mac.</li>
+        <li><strong>Your player app:</strong> TiviMate, IPTV Smarters Pro, Perfect Player, UHF, IBO Player, VLC, or another player.</li>
+      </ul>
+
+      <h2 id="self-service-resources">Check Quick Guides Before Messaging</h2>
+      <p>
+        If you want to compare prices before reaching out, open the <a href="/pricing/">pricing tables</a>. For login formatting help (M3U URLs, Xtream Codes, or MAG portals), read our <a href="/tutorial/">setup tutorial hub</a> or browse the <a href="/faq/">FAQ page</a>.
+      </p>
+
+      <h2 id="what-we-help-with">Topics Our WhatsApp Team Covers</h2>
+      <p>
+        Because we handle all communication through WhatsApp rather than automated web forms, one chat thread stays open from your initial trial through day-to-day streaming questions:
+      </p>
+      <ul>
+        <li><strong>Free trial requests:</strong> Receive temporary credentials to check US local channels, live sports frame rates, and EPG loading on your own television before choosing a duration.</li>
+        <li><strong>New plan activation:</strong> Confirm Standard or Premium, term length (1, 3, 6, or 12 months), and simultaneous device count (1 to 5 screens) for instant credential delivery.</li>
+        <li><strong>Channel confirmation:</strong> Ask whether a specific regional network, sports package, or international feed is currently included before subscribing.</li>
+        <li><strong>Playback troubleshooting:</strong> Get direct help adjusting buffer sizes, switching MPEG-TS versus HLS output, or aligning EPG time zones inside TiviMate, IPTV Smarters Pro, Perfect Player, or MAG portals.</li>
+        <li><strong>Upgrades and renewals:</strong> Add extra simultaneous devices or extend an active subscription when your term approaches completion, with zero surprise auto-renewals.</li>
+      </ul>
+
+      <h2 id="before-troubleshooting">Quick Checks Before Reporting a Buffering Issue</h2>
+      <p>
+        If an active stream freezes unexpectedly, run two quick checks first: restart your streaming box and router to clear stale memory, and confirm your device is running on 5 GHz Wi-Fi or wired Ethernet rather than a congested 2.4 GHz band. Let us know what player app you use and whether the issue affects one channel or the entire playlist so we can narrow down the cause right away.
+      </p>
+      <p>
+        Looking for our service policies? Review our <a href="/terms/">Terms of Service</a>, <a href="/privacy/">Privacy Policy</a>, and <a href="/refund/">Refund Policy</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

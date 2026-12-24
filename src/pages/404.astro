@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGeneralWhatsAppUrl } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found | USA IPTV Hub"
+  description="The page you requested could not be found on USA IPTV Hub. Return to the homepage, pricing tables, channels directory, or setup guides."
+  canonicalPath="/404.html"
+  noindex={true}
+  breadcrumbs={[{ name: 'Page not found', href: '/404.html' }]}
+>
+  <div class="pagehead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span>404</span>
+      </nav>
+      <h1>That page is not here</h1>
+      <p class="takeaway">
+        The link you followed may have moved or been mistyped. Use the shortcuts below to jump straight to plans, channels, or setup guides.
+      </p>
+      <div class="actions">
+        <a class="button" href="/">Go to Homepage</a>
+        <a class="button secondary" href="/pricing/">View Pricing</a>
+        <a class="button secondary" href="/guides/">Browse Guides</a>
+        <a class="button whatsapp" href={getGeneralWhatsAppUrl()} rel="noopener noreferrer" target="_blank">
+          WhatsApp Support
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
